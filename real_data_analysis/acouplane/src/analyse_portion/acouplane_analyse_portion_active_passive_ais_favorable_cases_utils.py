@@ -542,6 +542,7 @@ def process_single_event(
     ambiguity_max_quantile=0.95,
     ambiguity_cmap="Grays_r",
     err_time_outliers_th_s=60,
+    save_img=True,
 ):
     event_img_folder = os.path.join(root_img_fav_cases, f"event_{event_id}")
     os.makedirs(event_img_folder, exist_ok=True)
@@ -559,8 +560,9 @@ def process_single_event(
     # Plot tajectory
     fig, ax = plot_event_traj(portion=portion, portion_event=portion_se)
     # Save
-    fpath = os.path.join(event_img_folder, "event_trajectory.png")
-    fig.savefig(fpath)
+    if save_img:
+        fpath = os.path.join(event_img_folder, "event_trajectory.png")
+        fig.savefig(fpath)
 
     # Plot diags
     fig_amb, axs_amb, fig_err, axs_err = diag_all_intersections(
@@ -575,11 +577,12 @@ def process_single_event(
         err_time_outliers_th_s=err_time_outliers_th_s,
     )
     # Save
-    rcv_lab = "_".join(receivers)
-    fpath = os.path.join(event_img_folder, f"ambiguity_{metric}_{rcv_lab}.png")
-    fig_amb.savefig(fpath)
-    fpath = os.path.join(event_img_folder, f"loc_error_{metric}_{rcv_lab}.png")
-    fig_err.savefig(fpath)
+    if save_img:
+        rcv_lab = "_".join(receivers)
+        fpath = os.path.join(event_img_folder, f"ambiguity_{metric}_{rcv_lab}.png")
+        fig_amb.savefig(fpath)
+        fpath = os.path.join(event_img_folder, f"loc_error_{metric}_{rcv_lab}.png")
+        fig_err.savefig(fpath)
 
 
 if __name__ == "__main__":

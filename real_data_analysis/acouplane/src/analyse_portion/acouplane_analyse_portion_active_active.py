@@ -84,7 +84,7 @@ from real_data_analysis.acouplane.src.acouplane_preprocessing import (
 # ======================================================================================================================
 # Constants
 # ======================================================================================================================
-portion_id = 5
+portion_id = 6
 ROOT_IMG_PORTION = os.path.join(
     ROOT_ACOUPLANE_PROCESSED_IMG_DIR, f"portion{portion_id}"
 )
@@ -199,11 +199,11 @@ plot_signal_single_emission = True
 plot_features = True
 plot_intersections = True
 # Analysis of the results (position error of the estimated intersections)
-analyse_error_vs_distance_type = False
+analyse_error_vs_distance_type = True
 analyse_error_vs_frequency_band = False
 analyse_error_vs_bandwidth = False
-analyse_ambiguity_contrast = False
-analyse_rcv_pair_performance = False
+analyse_ambiguity_contrast = True
+analyse_rcv_pair_performance = True
 # Also compute (and plot) the gamma distances with gamma centered along frequency
 compare_centered_gamma = True
 verbose = True

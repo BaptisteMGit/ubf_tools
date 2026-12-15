@@ -80,7 +80,7 @@ from real_data_analysis.acouplane.src.acouplane_portion_io import (
 # ======================================================================================================================
 # import matplotlib.pyplot as plt
 
-plt.pause()
+# plt.pause(60 * 60 * 72)
 portion_id = 6
 ROOT_IMG_PORTION = os.path.join(
     ROOT_ACOUPLANE_PROCESSED_IMG_DIR, f"portion{portion_id}"
